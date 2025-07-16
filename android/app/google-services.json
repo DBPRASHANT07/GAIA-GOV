@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "509460349553",
+    "project_id": "gaia-gov",
+    "storage_bucket": "gaia-gov.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:509460349553:android:c96060ac75f7e9885351d0",
+        "android_client_info": {
+          "package_name": "com.dbtech.gaia_gov"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCYvrFj69UO0vMp-3p-s0o5TqTNUOeTWrI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
