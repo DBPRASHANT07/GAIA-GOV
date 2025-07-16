@@ -1,7 +1,7 @@
 // ignore_for_file: use_build_context_synchronously
 import 'package:flutter/material.dart';
-import 'package:gaia_gov/features/authentication/api/auth_service.dart';
 import 'package:gaia_gov/features/authentication/controllers/sign_up_controller.dart';
+import 'package:gaia_gov/firebase/auth_service.dart';
 import 'package:gaia_gov/utils/components/button/text_button.dart';
 import 'package:gaia_gov/utils/components/textfields/cstm_txt_field.dart';
 import 'package:gaia_gov/utils/routes/route_constant.dart';

@@ -1,4 +1,3 @@
-// delegate_card.dart
 import 'package:flutter/material.dart';
 import 'package:gaia_gov/features/un_section/views/widgets/graph_painter.dart';
 import 'package:gaia_gov/utils/components/texts/app_text.dart';
@@ -10,6 +9,7 @@ class DelegateCard extends StatelessWidget {
   final String country;
   final String imageUrl;
   final VoidCallback? onViewDetails;
+  final List<int> votes;
 
   const DelegateCard({
     super.key,
@@ -18,6 +18,7 @@ class DelegateCard extends StatelessWidget {
     required this.country,
     required this.imageUrl,
     this.onViewDetails,
+    required this.votes,
   });
 
   @override
@@ -55,14 +56,16 @@ class DelegateCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 MyMontserratText(
                   text: name,
                   fontSize: mq.width * .039,
                   color: ColorConst.primaryBlack,
                   fontWeight: FontWeight.w600,
+                  maxLines: 1,
                 ),
-                SizedBox(height: mq.width * .02),
+                SizedBox(height: mq.width * .015),
                 MyMontserratText(
                   text: position,
                   fontSize: mq.width * .027,
@@ -75,7 +78,8 @@ class DelegateCard extends StatelessWidget {
                   color: ColorConst.primaryBlack2,
                   fontWeight: FontWeight.w500,
                 ),
-                SizedBox(height: mq.width * .02),
+                SizedBox(height: mq.width * .01),
+
                 GestureDetector(
                   onTap: onViewDetails,
                   child: MyMontserratText(
@@ -95,14 +99,12 @@ class DelegateCard extends StatelessWidget {
           SizedBox(
             width: mq.width * 0.22, // Adjust width as needed
             height: mq.width * 0.23,
-            child: CustomPaint(
-              painter: GraphPainter(
-                votes: [1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1],
-              ),
-            ),
+            child: CustomPaint(painter: GraphPainter(votes: votes)),
           ),
         ],
       ),
     );
   }
 }
+
+// delegate_card.dart
