@@ -120,24 +120,6 @@ class Login extends StatelessWidget {
                   ),
                 ),
 
-                SizedBox(height: mq.height * 0.015),
-
-                /// Forgot Password
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: Padding(
-                    padding: EdgeInsets.only(right: mq.width * 0.01),
-                    child: Text(
-                      "Forgot Password?",
-                      style: TextStyle(
-                        color: Colors.deepPurple,
-                        fontWeight: FontWeight.w500,
-                        fontSize: mq.width * 0.035,
-                      ),
-                    ),
-                  ),
-                ),
-
                 SizedBox(height: mq.height * 0.035),
                 ReusableButton(
                   isEnable: true,

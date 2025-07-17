@@ -7,12 +7,15 @@ class ReusableButton extends StatelessWidget {
   final double width;
   final String text;
   final Color textColor;
+  final Color? backgroundColor;
   final double borderRadius;
   final TextStyle? textStyle;
   final bool isEnable;
   final Widget? iconImage;
   final double? fontSize;
   final FontWeight? fontWeight;
+  final Widget? child;
+
   const ReusableButton({
     super.key,
     required this.onTap,
@@ -26,36 +29,44 @@ class ReusableButton extends StatelessWidget {
     this.iconImage,
     this.fontSize,
     this.fontWeight,
+    this.backgroundColor,
+    this.child,
   });
 
   @override
   Widget build(BuildContext context) {
     var mq = MediaQuery.of(context).size;
     return GestureDetector(
-      onTap: onTap,
+      onTap: isEnable ? onTap : null,
       child: Container(
         alignment: Alignment.center,
         height: height,
         width: width,
         decoration: BoxDecoration(
-          color: isEnable ? Colors.green : Colors.grey,
+          color:
+              isEnable
+                  ? (backgroundColor ?? Colors.green)
+                  : Colors.grey.shade300,
           borderRadius: BorderRadius.circular(borderRadius),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            iconImage ?? SizedBox.shrink(),
-            Text(
-              text,
-              style:
-                  textStyle ??
-                  GoogleFonts.montserrat(
-                    color: textColor,
-                    fontWeight: fontWeight ?? FontWeight.w600,
-                    fontSize: fontSize ?? mq.width * .038,
-                  ),
-              textAlign: TextAlign.center,
-            ),
+            if (iconImage != null) iconImage!,
+            if (child != null)
+              child!
+            else
+              Text(
+                text,
+                style:
+                    textStyle ??
+                    GoogleFonts.montserrat(
+                      color: textColor,
+                      fontWeight: fontWeight ?? FontWeight.w600,
+                      fontSize: fontSize ?? mq.width * .038,
+                    ),
+                textAlign: TextAlign.center,
+              ),
           ],
         ),
       ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gaia_gov/features/un_section/views/widgets/graph_painter.dart';
 import 'package:gaia_gov/utils/components/texts/app_text.dart';
 import 'package:gaia_gov/utils/constants/color_const.dart';
+import 'package:gaia_gov/utils/constants/image_const.dart';
 
 class DelegateCard extends StatelessWidget {
   final String name;
@@ -97,9 +98,29 @@ class DelegateCard extends StatelessWidget {
 
           // Graph section (bars)
           SizedBox(
-            width: mq.width * 0.22, // Adjust width as needed
+            width: mq.width * 0.75,
             height: mq.width * 0.23,
             child: CustomPaint(painter: GraphPainter(votes: votes)),
+          ),
+          SizedBox(
+            width: mq.width * 0.3,
+            height: mq.width * 0.15,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Image.asset(
+                  ImageConst.blog,
+                  height: mq.width * .09,
+                  width: mq.width * .09,
+                ),
+                MyMontserratText(
+                  text: 'Blog',
+                  fontSize: mq.width * .027,
+                  color: ColorConst.greyColor,
+                  fontWeight: FontWeight.w600,
+                ),
+              ],
+            ),
           ),
         ],
       ),

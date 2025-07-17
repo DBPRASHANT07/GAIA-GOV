@@ -8,4 +8,8 @@ class ColorConst {
   static final primaryBlack2 = Color(0XFF323232);
   static final red = Color(0XFFFF5059);
   static final like = Color(0XFF07A49E);
+  static final sheltonBlack = Color(0XFF212121);
+  static final containerColor = Color(0XFFF9F9FB);
+  static final blue = Color(0XFF265AA2);
+  static final greyButton = Color(0XFFEBEBEB);
 }

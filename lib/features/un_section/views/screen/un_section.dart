@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gaia_gov/features/un_section/views/widgets/bottom_sheet.dart';
 import 'package:get/get.dart';
 import 'package:gaia_gov/features/un_section/controller/un_section_controller.dart';
 import 'package:gaia_gov/features/un_section/views/widgets/deleget_card.dart';
@@ -18,84 +19,110 @@ class UnSection extends StatelessWidget {
       body: SafeArea(
         child: Obx(() {
           final delegates = controller.leaders;
+          final currentSupportId = controller.currentSupportId.value;
 
           if (delegates.isEmpty) {
             return const Center(child: CircularProgressIndicator());
           }
 
-          return ListView.builder(
+          return ListView.separated(
             itemCount: delegates.length,
+            separatorBuilder:
+                (_, __) => Divider(
+                  height: 1,
+                  thickness: 0.3,
+                  color: ColorConst.greyColor,
+                ),
             itemBuilder: (context, index) {
               final delegate = delegates[index];
+              final delegateId = delegate['id'];
+              final isLiked = currentSupportId == delegateId;
 
-              return Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
+              return Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      // Conditionally show like button or gray placeholder
-                      Container(
-                        width: mq.width * 0.12,
-                        height: mq.width * 0.4,
-                        decoration: BoxDecoration(
-                          border: Border(
-                            right: BorderSide(
-                              color: Colors.grey.shade300,
-                              width: 1,
-                            ),
-                          ),
-                        ),
-                        child: Center(
-                          child:
-                              index == 0
-                                  ? Container(
-                                    width: mq.height * .04,
-                                    height: mq.width * .15,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: ColorConst.like,
-                                    ),
-                                    child: Icon(
-                                      Icons.thumb_up,
-                                      size: mq.width * .05,
-                                      color: ColorConst.white,
-                                    ),
-                                  )
-                                  : Container(
-                                    width: mq.height * .04,
-                                    height: mq.width * .15,
-                                    decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: ColorConst.greyColor.withAlpha(
-                                        (.3 * 255).round(),
-                                      ),
-                                    ),
-                                  ),
+                  // Like Button Area
+                  Container(
+                    width: mq.width * 0.12,
+                    height: mq.width * 0.4,
+                    decoration: BoxDecoration(
+                      border: Border(
+                        right: BorderSide(
+                          color: Colors.grey.shade300,
+                          width: 1,
                         ),
                       ),
+                    ),
+                    child: Center(
+                      child: GestureDetector(
+                        onTap: () async {
+                          final currentId = controller.currentSupportId.value;
 
-                      // Delegate card (horizontal scrollable)
-                      Expanded(
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: DelegateCard(
-                            name: delegate['name'] ?? '',
-                            position: delegate['position'] ?? '',
-                            country: delegate['country'] ?? '',
-                            imageUrl: delegate['imageUrl'] ?? '',
-                            votes: delegate['votes'] ?? [],
-                            onViewDetails: () {},
+                          if (currentId.isEmpty) {
+                            // Direct vote without confirmation
+                            await controller.voteForLeader(delegateId);
+                          }
+                          // If already voted for same leader, do nothing
+                          else if (currentId == delegateId) {
+                            print('Already voted this leader');
+                          }
+                          // If changing vote
+                          else {
+                            final currentLeader = controller.getLeaderById(
+                              currentId,
+                            );
+                            final newLeader = delegate;
+
+                            if (currentLeader != null) {
+                              showSupportSwitchBottomSheet(
+                                context: context,
+                                currentLeader: currentLeader,
+                                newLeader: newLeader,
+                                onConfirm: () async {
+                                  await controller.voteForLeader(delegateId);
+                                },
+                              );
+                            }
+                          }
+                        },
+                        child: Container(
+                          width: mq.height * 0.04,
+                          height: mq.width * 0.15,
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color:
+                                isLiked
+                                    ? ColorConst.like
+                                    : ColorConst.greyColor.withAlpha(
+                                      (0.3 * 255).round(),
+                                    ),
                           ),
+                          child:
+                              isLiked
+                                  ? Icon(
+                                    Icons.thumb_up,
+                                    size: mq.width * 0.05,
+                                    color: ColorConst.white,
+                                  )
+                                  : null,
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                  Divider(
-                    height: 1,
-                    thickness: 0.3,
-                    color: ColorConst.greyColor,
+
+                  // Delegate Card Area
+                  Expanded(
+                    child: SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: DelegateCard(
+                        name: delegate['name'] ?? '',
+                        position: delegate['position'] ?? '',
+                        country: delegate['country'] ?? '',
+                        imageUrl: delegate['imageUrl'] ?? '',
+                        votes: delegate['votes'] ?? [],
+                        onViewDetails: () {},
+                      ),
+                    ),
                   ),
                 ],
               );

@@ -13,7 +13,15 @@ class GridCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context).size;
     return GestureDetector(
-      onTap: onTap,
+      onTap: () {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('This functionality has not been implemented yet.'),
+            backgroundColor: Colors.red,
+            duration: Duration(seconds: 1),
+          ),
+        );
+      },
       child: Container(
         width: mq.width * .25,
         decoration: BoxDecoration(

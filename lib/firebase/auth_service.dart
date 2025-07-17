@@ -35,13 +35,26 @@ class AuthService {
     required String password,
   }) async {
     try {
-      await auth.createUserWithEmailAndPassword(
+      // 1. Create user with Firebase Auth
+      UserCredential userCredential = await auth.createUserWithEmailAndPassword(
         email: email.trim(),
         password: password.trim(),
       );
-      return null; // success, no error message
+
+      User? user = userCredential.user;
+
+      if (user != null) {
+        await FirebaseFirestore.instance.collection('users').doc(user.uid).set({
+          'email': email.trim(),
+          'votedAt': DateTime.now().toIso8601String(),
+          'mysupport': '',
+          'name': 'Test users',
+          'id': user.uid,
+        });
+      }
+      return null;
     } on FirebaseAuthException catch (e) {
-      return e.message; // return Firebase error message
+      return e.message;
     } catch (e) {
       return 'An unknown error occurred';
     }
