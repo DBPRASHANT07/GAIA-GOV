@@ -94,7 +94,7 @@ void showSupportSwitchBottomSheet({
                 ),
                 SizedBox(width: mq.width * .016),
                 Expanded(
-                  child: ReusableButton(
+                  child: ReusableButton2(
                     onTap: () {
                       context.pop();
                     },
@@ -102,7 +102,6 @@ void showSupportSwitchBottomSheet({
                     width: mq.width * .4,
                     text: 'NO',
                     textColor: ColorConst.black,
-                    isEnable: false,
                     backgroundColor: ColorConst.greyButton,
                     borderRadius: mq.width * .025,
                   ),
